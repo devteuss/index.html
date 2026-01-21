@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Padaria Ki Pão</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --marrom:#5a2e1f;
+      --marrom-escuro:#3b1d13;
+      --bege:#f5efe6;
+      --dourado:#c9a24d;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+    body{background:var(--bege);color:#333;scroll-behavior:smooth}
+
+    header{
+      height:100vh;
+      background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url('https://images.unsplash.com/photo-1608198095834-91e07e1f6b44') center/cover no-repeat;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:#fff;
+    }
+
+    header img{
+      width:180px;
+      border-radius:50%;
+      margin-bottom:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,.5);
+    }
+
+    header h1{font-size:3.2rem;font-weight:700}
+    header p{font-size:1.2rem;margin:10px 0 30px}
+
+    .btns{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+
+    .btn{
+      padding:15px 28px;
+      border-radius:50px;
+      border:none;
+      cursor:pointer;
+      font-size:1rem;
+      font-weight:600;
+      transition:.4s ease;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .btn-whats{background:#25d366;color:#fff}
+    .btn-whats:hover{transform:translateY(-6px) scale(1.05);box-shadow:0 15px 30px rgba(0,0,0,.4)}
+
+    .btn-outline{background:transparent;border:2px solid var(--dourado);color:var(--dourado)}
+    .btn-outline:hover{background:var(--dourado);color:#000;transform:translateY(-6px)}
+
+    section{padding:90px 10%}
+
+    .section-title{
+      font-size:2.4rem;
+      color:var(--marrom);
+      margin-bottom:40px;
+      text-align:center;
+    }
+
+    .produtos{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:#fff;
+      border-radius:25px;
+      overflow:hidden;
+      box-shadow:0 10px 30px rgba(0,0,0,.15);
+      transition:.4s ease;
+    }
+
+    .card:hover{transform:translateY(-10px)}
+
+    .card img{width:100%;height:200px;object-fit:cover}
+    .card h3{padding:20px;color:var(--marrom)}
+
+    .info{
+      background:var(--marrom);
+      color:#fff;
+      border-radius:30px;
+      padding:50px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .info div h4{color:var(--dourado);margin-bottom:10px}
+
+    footer{
+      background:var(--marrom-escuro);
+      color:#fff;
+      text-align:center;
+      padding:25px;
+    }
+
+    /* animação ao rolar */
+    .reveal{opacity:0;transform:translateY(40px);transition:1s}
+    .reveal.active{opacity:1;transform:translateY(0)}
+  </style>
+</head>
+<body>
+
+<header>
+  <!-- Substitua src pela imagem que você enviou -->
+  <img src="logo-kipao.png" alt="Padaria Ki Pão">
+  <h1>Padaria Ki Pão</h1>
+  <p>Padaria & Confeitaria • Encomendas e Delivery</p>
+  <div class="btns">
+    <a href="https://wa.me/5518996955697" target="_blank"><button class="btn btn-whats">📲 Pedir no WhatsApp</button></a>
+    <a href="#produtos"><button class="btn btn-outline">🥖 Ver Produtos</button></a>
+    <a href="https://www.google.com/maps/search/?api=1&query=R+Adelino+Duarte+490+Quatá+SP" target="_blank"><button class="btn btn-outline">📍 Como Chegar</button></a>
+  </div>
+</header>
+
+<section id="produtos" class="reveal">
+  <h2 class="section-title">Nossos Produtos</h2>
+  <div class="produtos">
+    <div class="card"><img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73"><h3>Pães Artesanais</h3></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1587241321921-91a834d6d191"><h3>Bolos & Doces</h3></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1606312619344-86f38c5a6b38"><h3>Salgados</h3></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2 class="section-title">Informações</h2>
+  <div class="info">
+    <div>
+      <h4>📍 Endereço</h4>
+      <p>R. Adelino Duarte, 490<br>Quatá - SP</p>
+    </div>
+    <div>
+      <h4>⏰ Horário</h4>
+      <p>Todos os dias<br>05:00 às 22:00</p>
+    </div>
+    <div>
+      <h4>📲 WhatsApp</h4>
+      <p>(18) 99695-5697</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Padaria Ki Pão • Todos os direitos reservados</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  window.addEventListener('scroll',()=>{
+    reveals.forEach(r=>{
+      const top = r.getBoundingClientRect().top;
+      if(top < window.innerHeight - 100){r.classList.add('active')}
+    })
+  })
+</script>
+
+</body>
+</html>
